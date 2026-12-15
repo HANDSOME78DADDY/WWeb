@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wweb — Профиль Ильи Родькина</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/profile.css">
+</head>
+<body>
+    <header class="header">
+    <div class="nav__list">
+        <div class="logo"><span class="logo-red">W</span>web</div>
+        
+        <!-- Навигация -->
+        <nav class="nav__center">
+            <a class="nav__link" href="index.html">Профиль</a>
+            <a class="nav__link" href="anketa.html">Лента</a>
+            <a class="nav__link" href="SMS.html">Личные сообщения</a>
+            <a class="btn-logout" href="registration.html">Выйти из аккаунта</a>
+        </nav>
+
+        <!-- Кнопка бургера (видна только на мобильных) -->
+        <button class="burger-menu" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+    <main class="profile-layout">
+        
+        <!-- Баннер на всю ширину -->
+        <section class="banner">
+            <img class="banner__photo" src="images/banner/photo1.png" alt="Баннер профиля">
+        </section>
+        <div class="profile-grid">
+            
+            <!-- ЛЕВАЯ КОЛОНКА -->
+            <aside class="profile-col-left">
+                <section class="photos">
+                    <h2 class="photos__title">Фотографии</h2>
+                    <ul class="photos__list profile__photos">
+                        <li class="photos__item">
+                            <div class="photos__img"><img class="photos__image" src="images/photos_image/photo1.jfif" alt="Илья с другом на пляже"></div>
+                        </li>
+                        <li class="photos__item">
+                            <div class="photos__img"><img class="photos__image" src="images/photos_image/photo2.jfif" alt="Селфи Ильи в помещении"></div>
+                        </li>
+                        <li class="photos__item">
+                            <div class="photos__img"><img class="photos__image" src="images/photos_image/photo4.jfif" alt="Илья с друзьями вечером на улице"></div>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="messages">
+                    <h2 class="messages__title">
+                        Личные сообщения 
+                        <span class="messages__badge">+99</span>
+                    </h2>
+                    <ul class="messages__list">
+                        <li class="messages__item message">
+                            <img class="message__avatar" src="images/message_avatar/photo2.jpg" alt="Аватар пользователя">
+                            <p class="message__text">Спишь?</p>
+                        </li>
+                        <li class="messages__item message">
+                            <img class="message__avatar" src="images/message_avatar/photo1.jpg" alt="Аватар пользователя">
+                            <p class="message__text">Братан, спортсмен?</p>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
+<article class="profile">
+    <div class="profile__top">
+        <figure class="profile__photo">
+            <div class="profile__img">
+                <img class="profile__image" src="images/profile_image/photolegend.jfif" alt="Илья Родькин">
+            </div>
+        </figure>
+    </div>
+    <section class="user">
+        <h2 class="user__name">Илья Родькин, 18</h2>
+        <p class="user__location">Кемерово</p>
+    </section>
+    <section class="profile__about">
+        <p class="profile__about-text">Богатый, умный, успешный, 3к ммр в доте 2</p>
+    </section>
+</article>
+            <aside class="profile-col-right">
+                <section class="recommendations__section">
+    <h2 class="recommendations__title">Смотреть анкеты</h2>
+    
+    <div class="recommendations-stack">
+        <ul class="recommendations-list">
+            <!-- 1. Верхняя (задняя) картинка. Она самая светлая или бледная -->
+            <li class="recommendations-item item-top">
+                <img class="recommendation__image" src="images/recommendation_image/photo3.jpg" alt="Девушка 1">
+            </li>
+            
+            <!-- 2. Левая нижняя картинка -->
+            <li class="recommendations-item item-left">
+                <img class="recommendation__image" src="images/recommendation_image/photo1.jpg" alt="Девушка 2">
+            </li>
+            
+            <!-- 3. Правая нижняя картинка (самая передняя) -->
+            <li class="recommendations-item item-right">
+                <img class="recommendation__image" src="images/recommendation_image/photo2.jpg" alt="Девушка 3">
+            </li>
+        </ul>
+    </div>
+    
+    <a class="recommendations__link" href="anketa.html">
+        <button class="knopka">Перейти к анкетам</button>
+    </a>
+</section>
+            </aside>
+
+        </div>
+    </main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const burger = document.querySelector(".burger-menu");
+        const menu = document.querySelector(".nav__center");
+
+        if (burger && menu) {
+            function closeMenu() {
+                menu.classList.remove("menu_open");
+                burger.classList.remove("burger_active");
+                document.body.classList.remove("no-scroll");
+                burger.setAttribute("aria-expanded", "false");
+            }
+
+            function openMenu() {
+                menu.classList.add("menu_open");
+                burger.classList.add("burger_active");
+                document.body.classList.add("no-scroll");
+                burger.setAttribute("aria-expanded", "true");
+            }
+
+            burger.addEventListener("click", () => {
+                if (menu.classList.contains("menu_open")) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            // Закрытие по кнопке Escape
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && menu.classList.contains("menu_open")) {
+                    closeMenu();
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

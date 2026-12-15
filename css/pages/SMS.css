@@ -1,0 +1,379 @@
+
+.messages-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+    height: calc(100vh - 120px);
+}
+
+
+.contacts-sidebar {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    padding: 20px 10px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.contact-item:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.contact-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.contact-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff; 
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.contact-msg {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.chat-window {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+
+.chat-background {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8;
+    z-index: 1;
+
+}
+
+.background__icons__profile {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.background__item {
+    position: absolute;
+}
+
+.background__heart1 {
+    width: 32vw; 
+    height: auto;
+    opacity: 0.4; 
+}
+.background__heart2 {
+    width: 25vw;
+    height: auto;
+    opacity: 0.4; 
+}
+.background__heart3 {
+    width:40vw; 
+    height: auto;
+    opacity: 0.4; 
+}
+.background__item:nth-child(1) {
+    top: 19%;     
+    left: -10%;    
+    transform: rotate(-15deg); 
+}
+.background__item:nth-child(2) {
+    top: 70%;     
+    left: 50%;   
+    transform: rotate(-15deg);
+}
+.background__item:nth-child(3) {
+    top: 55%;     
+    left: 20%;   
+    transform: rotate(-2deg);
+}
+
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    position: relative;
+    z-index: 2; 
+}
+
+.chat-header .contact-name {
+    font-size: 18px;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    z-index: 2; 
+}
+
+.message-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    max-width: 80%;
+}
+
+.message-row.left {
+    align-self: flex-start;
+}
+
+.message-row.right {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.message-bubble {
+    background: #fff;
+    color: #333;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+
+.message-row.left .message-bubble {
+    border-bottom-left-radius: 4px;
+}
+
+
+.message-row.right .message-bubble {
+    background: #d94b4b; 
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+
+.image-bubble {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.image-bubble p {
+    margin: 0;
+    padding: 0 4px;
+}
+
+.message-img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 8px;
+    display: block;
+}
+
+
+.chat-input-area {
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    position: relative;
+    z-index: 2; 
+}
+
+.chat-form {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Расстояние между полем и кнопкой */
+    position: relative; /* Для абсолютного позиционирования кнопки, если нужно */
+}
+.chat-input {
+    flex: 1; /* Занимает всё свободное место */
+    padding: 14px 20px;
+    padding-right: 50px; /* Оставляем место справа, чтобы текст не залезал под кнопку */
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 16px;
+    color: #333;
+    outline: none;
+    font-family: inherit;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.chat-input:focus {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: #ff5b7f;
+}
+.chat-send-btn:hover {
+    background: #ffebf0; /* Легкий розовый оттенок при наведении */
+    transform: scale(1.05);
+}
+
+.chat-send-btn:active {
+    transform: scale(0.95);
+}
+.chat-send-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, background 0.2s;
+    flex-shrink: 0; /* Чтобы кнопка не сжималась */
+}
+.chat-input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+.chat-burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* --- АДАПТИВ --- */
+
+@media (max-width: 900px) {
+    .messages-layout {
+        grid-template-columns: 260px 1fr;
+        gap: 12px;
+        padding: 0 12px;
+    }
+    
+    .contacts-sidebar {
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .messages-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: calc(100vh - 100px);
+    }
+
+    .contacts-sidebar {
+        max-height: 200px;
+    }
+
+    .chat-window {
+        min-height: 500px;
+    }
+
+    .message-row {
+        max-width: 90%;
+    }
+
+    .message-img {
+        max-width: 100%;
+    }
+
+    .chat-burger {
+        display: block;
+        margin-right: 10px;
+    }
+
+    /* Превращаем сетку в один блок */
+    .messages-layout {
+        display: block; /* Убираем grid */
+        padding: 0; /* Убираем лишние отступы, чтобы чат был на весь экран */
+        height: calc(100vh - 100px); /* Чат на всю высоту */
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Прячем список контактов за левый край экрана */
+    .contacts-sidebar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 280px; /* Ширина выезжающего меню */
+        height: 100%;
+        z-index: 100; /* Поверх чата */
+        transform: translateX(-100%); /* Уезжает влево за экран */
+        transition: transform 0.3s ease;
+        background: #f5a3a3; /* Плотный фон, чтобы чат не просвечивал */
+        border-radius: 0 16px 16px 0; /* Закругление справа */
+    }
+
+    /* Класс, который будет добавлять JS при клике на бургер */
+    .contacts-sidebar.active {
+        transform: translateX(0); /* Выезжает обратно на экран */
+    }
+
+    /* Чат теперь занимает всю ширину */
+    .chat-window {
+        width: 100%;
+        height: 100%;
+        border-radius: 0; /* Убираем скругления для мобилки */
+        border: none;
+    }
+}

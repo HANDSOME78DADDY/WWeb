@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wweb — Регистрация</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/registration.css">
+</head>
+<body class="registration-page">
+
+    <div class="reg-header">
+        <div class="logo reg-logo"><span class="logo-red">W</span>Web</div>
+    </div>
+
+    <main class="reg-main">
+        <div class="reg-card">
+            <h1 class="reg-title">Регистрация</h1>
+            
+            <form id="reg-form" novalidate>
+                
+                <!-- 1. Фамилия -->
+                <div class="form-group">
+                    <input type="text" id="surname" name="surname" placeholder="Фамилия">
+                    <span class="error-message" id="error-surname"></span>
+                </div>
+
+                <!-- 2. Имя -->
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Имя">
+                    <span class="error-message" id="error-name"></span>
+                </div>
+
+                <!-- 3. Отчество (необязательное) -->
+                <div class="form-group">
+                    <input type="text" id="patronymic" name="patronymic" placeholder="Отчество (необязательно)">
+                    <span class="error-message" id="error-patronymic"></span>
+                </div>
+
+                <!-- 4. Телефон -->
+                <div class="form-group">
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (XXX) XXX-XX-XX">
+                    <span class="error-message" id="error-phone"></span>
+                </div>
+
+                <!-- 5. Электронная почта -->
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Почта">
+                    <span class="error-message" id="error-email"></span>
+                </div>
+
+                <!-- 6. Пароль -->
+                <div class="form-group">
+                    <input type="password" id="password" name="password" placeholder="Пароль">
+                    <span class="error-message" id="error-password"></span>
+                </div>
+
+                <!-- Единственная кнопка -->
+                <button type="submit" class="reg-btn" id="submit-btn" disabled>Зарегистрироваться</button>
+                
+            </form>
+        </div>
+    </main>
+
+    <script src="js/registration.js"></script>
+</body>
+</html>

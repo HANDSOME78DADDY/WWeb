@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wweb — Анкета</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages/anketa.css"> 
+</head>
+<body>
+    <header class="header">
+    <div class="nav__list">
+        <div class="logo"><span class="logo-red">W</span>web</div>
+        
+        <nav class="nav__center">
+            <a class="nav__link" href="index.html">Профиль</a>
+            <a class="nav__link" href="anketa.html">Лента</a>
+            <a class="nav__link" href="SMS.html">Личные сообщения</a>
+            <a class="btn-logout" href="registration.html">Выйти из аккаунта</a>
+        </nav>
+
+        <button class="burger-menu" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+    <main class="swipe-container">
+        <div class="profile-card">
+            <div class="profile-card__image-container">
+                <img class="profile-card__image" src="images/recommendation_image/photo2.jpg" alt="Дара Сушнякова">
+            </div>
+            
+            <div class="profile-card__info">
+                <h2 class="profile-card__name">Дара Сушнякова, 18</h2>
+                <p class="profile-card__desc">Ищу спортсмена, жениха, богатого, успешного, дотера</p>
+            </div>
+        </div>
+
+        <section class = "background__icons">
+            <ul class="background__icons__profile">
+                <li class="background__item">
+        <img class = "background__heart" src="images/background__icons/Vector1.png "></li>
+        <li class="background__item">
+            <img class="background__heart" src="images/background__icons/Vector2.png"></li>
+            <li class="background__item">
+                <img class = "background__star" src="images/background__icons/Vector3.png "></li>
+                <li class="background__item">
+                    <img class="background__star" src="images/background__icons/Vector 4.png"></li>
+                    </ul>
+                    </section>
+
+
+        <div class="action-buttons">
+            <button class="action-btn btn-like" aria-label="Нравится">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 22V11L12 2C13.1 2 14 2.9 14 4V9H20.5C21.4 9 22 9.6 22 10.5C22 10.7 22 10.9 21.9 11.1L18.8 20.1C18.5 21.2 17.5 22 16.4 22H7ZM5 22H2V11H5V22Z" fill="#ff5b7f"/></svg>
+            </button>
+            <button class="action-btn btn-dislike" aria-label="Не нравится">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 2V13L12 22C10.9 22 10 21.1 10 20V15H3.5C2.6 15 2 14.4 2 13.5C2 13.3 2 13.1 2.1 12.9L5.2 3.9C5.5 2.8 6.5 2 7.6 2H17ZM19 2H22V13H19V2Z" fill="#ff5b7f"/></svg>
+            </button>
+        </div>
+    </main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const burger = document.querySelector(".burger-menu");
+        const menu = document.querySelector(".nav__center");
+
+        if (burger && menu) {
+            function closeMenu() {
+                menu.classList.remove("menu_open");
+                burger.classList.remove("burger_active");
+                document.body.classList.remove("no-scroll");
+            }
+
+            function openMenu() {
+                menu.classList.add("menu_open");
+                burger.classList.add("burger_active");
+                document.body.classList.add("no-scroll");
+            }
+
+            burger.addEventListener("click", () => {
+                if (menu.classList.contains("menu_open")) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && menu.classList.contains("menu_open")) {
+                    closeMenu();
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

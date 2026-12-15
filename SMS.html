@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wweb — Личные сообщения</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/SMS.css"> 
+</head>
+<body class="messages-page">
+    
+ <header class="header">
+    <div class="nav__list">
+        <div class="logo"><span class="logo-red">W</span>web</div>
+        
+        <nav class="nav__center">
+            <a class="nav__link" href="index.html">Профиль</a>
+            <a class="nav__link" href="anketa.html">Лента</a>
+            <a class="nav__link" href="SMS.html">Личные сообщения</a>
+            <!-- Кнопка выхода находится внутри меню, чтобы на мобилке она была в бургере -->
+            <a class="btn-logout" href="registration.html">Выйти из аккаунта</a>
+        </nav>
+
+        <button class="burger-menu" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+    <main class="messages-layout">
+        <aside class="contacts-sidebar">
+            <ul class="contacts-list">
+                
+                <li class="contact-item">
+                    <img class="contact-avatar" src="images/recommendation_image/valya.jpg" alt="Валечка Карнавал">
+                    <div class="contact-info">
+                        <h3 class="contact-name">Валечка Карнавал</h3>
+                        <p class="contact-msg">ВАУ! Это очень нишево</p>
+                    </div>
+                </li>
+
+                <li class="contact-item">
+                    <img class="contact-avatar" src="images/recommendation_image/photo2.jpg" alt="Дара Сушнякова">
+                    <div class="contact-info">
+                        <h3 class="contact-name">Дара Сушнякова</h3>
+                        <p class="contact-msg">АХХАХАХА,Ну ты шуфё</p>
+                    </div>
+                </li>
+
+                <li class="contact-item">
+                    <img class="contact-avatar" src="images/recommendation_image/photo1.jpg" alt="Настя Миронова">
+                    <div class="contact-info">
+                        <h3 class="contact-name">Настя Миронова</h3>
+                        <p class="contact-msg">Жёска</p>
+                    </div>
+                </li>
+
+            </ul>
+        </aside>
+
+        <section class="chat-window">
+            <div class="chat-header">
+                 <button class="chat-burger" aria-label="Открыть контакты">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+                <img class="contact-avatar" src="images/recommendation_image/valya.jpg" alt="Валечка Карнавал">
+                <h2 class="contact-name">Валечка Карнавал</h2>
+            </div>
+
+            <div class="chat-background">
+                 <ul class="background__icons__profile">
+                <li class="background__item">
+                <img class = "background__heart1" src="images/background__icons/Vector 7.png "></li>
+                <li class="background__item">
+                    <img class = "background__heart2" src="images/background__icons/Vector 8.png "></li>
+                    <li class="background__item">
+                        <img class = "background__heart3" src="images/background__icons/Vector 9.png "></li>
+                        </ul>
+            </div>
+            <div class="chat-messages">
+                <div class="message-row left">
+                    <img class="message-avatar" src="images/recommendation_image/valya.jpg" alt="Валечка Карнавал">
+                    <div class="message-bubble">Привет! Сделай для меня сайт</div>
+                </div>
+                <div class="message-row right">
+                    <div class="message-bubble image-bubble">
+                        <p>Привет! Да, есть идейка</p>
+                        <img class="message-img" src="images/banner/site.jpg" alt="Идея сайта">
+                    </div>
+                </div>
+                <div class="message-row left">
+                    <img class="message-avatar" src="images/recommendation_image/valya.jpg" alt="Валечка Карнавал">
+                    <div class="message-bubble">ВАУ! Это очень нишево</div>
+                </div>
+
+            </div>
+<div class="chat-input-area">
+    <form class="chat-form" id="chat-form">
+        <input type="text" class="chat-input" id="chat-input" placeholder="Написать сообщение" autocomplete="off">
+        
+        <!-- Кнопка отправки с иконкой -->
+        <button type="submit" class="chat-send-btn" aria-label="Отправить">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 2L11 13" stroke="#ff5b7f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#ff5b7f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </form>
+</div>
+
+        </section>
+
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        // ==========================================
+        // 1. ЛОГИКА ДЛЯ ВЕРХНЕЙ ШАПКИ (Бургер навигации)
+        // ==========================================
+        const mainBurger = document.querySelector(".burger-menu"); // Кнопка в шапке
+        const mainMenu = document.querySelector(".nav__center");   // Меню в шапке
+
+        if (mainBurger && mainMenu) {
+            function closeMainMenu() {
+                mainMenu.classList.remove("menu_open");
+                mainBurger.classList.remove("burger_active");
+                document.body.classList.remove("no-scroll");
+            }
+
+            function openMainMenu() {
+                mainMenu.classList.add("menu_open");
+                mainBurger.classList.add("burger_active");
+                document.body.classList.add("no-scroll");
+            }
+
+            mainBurger.addEventListener("click", () => {
+                if (mainMenu.classList.contains("menu_open")) {
+                    closeMainMenu();
+                } else {
+                    openMainMenu();
+                }
+            });
+        }
+
+        // ==========================================
+        // 2. ЛОГИКА ДЛЯ БОКОВОГО МЕНЮ КОНТАКТОВ (Бургер внутри чата)
+        // ==========================================
+        const chatBurger = document.querySelector('.chat-burger'); // Кнопка в шапке чата
+        const sidebar = document.querySelector('.contacts-sidebar'); // Боковая панель контактов
+
+        if (chatBurger && sidebar) {
+            chatBurger.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+
+            // Закрываем меню контактов, если кликнули на контакт
+            const contacts = document.querySelectorAll('.contact-item');
+            contacts.forEach(contact => {
+                contact.addEventListener('click', () => {
+                    sidebar.classList.remove('active');
+                });
+            });
+        }
+
+        // ==========================================
+        // 3. ОТПРАВКА СООБЩЕНИЙ
+        // ==========================================
+        const form = document.getElementById('chat-form');
+        const input = document.getElementById('chat-input');
+        const messagesContainer = document.querySelector('.chat-messages');
+
+        if (form && input && messagesContainer) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Отменяем перезагрузку
+
+                const text = input.value.trim();
+                if (!text) return; // Если пусто, выходим
+
+                // Создаем новый пузырь
+                const newMessage = document.createElement('div');
+                newMessage.classList.add('message-row', 'right');
+                newMessage.innerHTML = `
+                    <div class="message-bubble">${text}</div>
+                `;
+
+                messagesContainer.appendChild(newMessage);
+                input.value = '';
+                input.focus();
+                
+                // Прокрутка вниз
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            });
+        }
+
+    });
+</script>
+</body>
+</html>

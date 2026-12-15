@@ -1,0 +1,38 @@
+:root {
+    --color-primary: #f5eef1;
+    --gradient-bg: linear-gradient(
+        135deg,
+        #FBBAA7 47%,
+        #e2a8b1 62%, 
+        #E57373 67%
+    );
+    --color-card-bg: rgba(223, 178, 178, 0.4);
+    --color-text: #ffffff; 
+    --color-text-dark: #333333; 
+    --color-badge: #ffffff;
+    --color-badge-text: #ff9a9e;
+
+    --font-family-base: "Inter", system-ui, -apple-system, sans-serif;
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 24px;
+    --font-size-xl: 32px;
+    --line-height-tight: 1.2;
+    --line-height-base: 1.5;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+
+    --container-width: 1200px;
+    --container-padding: 20px;
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+}

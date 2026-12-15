@@ -1,0 +1,417 @@
+
+
+.profile-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+
+
+.banner {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%); 
+    max-width: none;
+    margin-top: 0; 
+    border-radius: 0; 
+}
+
+.banner__photo {
+    width: 100%;
+    height: 300px; 
+    object-fit: cover;
+    display: block;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr; /* Вернули 1.2fr */
+    gap: 20px;
+    padding: 20px;
+    align-items: start;
+    margin-top: -40px;
+    position: relative;
+    z-index: 1;
+}
+
+.profile-col-left,
+.profile-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+
+
+.photos {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 16px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.photos__title {
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.profile__photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.photos__img {
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.photos__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+
+.messages {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 16px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.messages__title {
+    font-size: 18px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.messages__badge {
+    background: #ff2e4d;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.messages__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+.message__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.message__text {
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+}
+
+
+
+/* --- СЕТКА ДЛЯ ПРОФИЛЯ (ПОПОЛАМ) --- */
+/* --- СЕТКА ДЛЯ ПРОФИЛЯ (ПОПОЛАМ) --- */
+/* --- ЦЕНТРАЛЬНАЯ КОЛОНКА: ПРОФИЛЬ (В ОДНУ КОЛОНКУ) --- */
+.profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    /* Возвращаем выдвижение наверх, если оно тебе было нужно */
+    position: relative;
+    z-index: 10;
+    margin-top: -60px; 
+}
+
+.profile__top {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.profile__img {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 0 auto;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.profile__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* Блок с именем */
+.user {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 12px 20px;
+    border-radius: 16px;
+    text-align: center;
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 16px;
+}
+
+.user__name {
+    font-size: 24px;
+    color: #fff;
+    margin: 0 0 4px 0;
+}
+
+.user__location {
+    font-size: 16px;
+    color: #fff;
+    margin: 0;
+}
+
+/* Блок с описанием */
+.profile__about {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 16px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+    height: auto; /* Убираем растягивание по высоте */
+}
+
+.profile__about-text {
+    font-size: 16px;
+    color: #fff;
+    margin: 0;
+}
+
+
+.recommendations__section {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 16px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+}
+
+.recommendations__title {
+    text-align: center;
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+/* Контейнер для стопки */
+.recommendations-stack {
+    position: relative;
+    width: 100%;
+    max-width: 280px; /* Ширина стопки */
+    height: 360px;    /* Высота стопки */
+    margin: 0 auto 20px; 
+}
+
+/* Список */
+.recommendations-list {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Общие стили для карточек */
+.recommendations-item {
+    position: absolute;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+/* Картинки внутри карточек */
+.recommendation__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 1. Верхняя картинка */
+.item-top {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 200px;
+    z-index: 1;
+}
+
+/* 2. Левая картинка */
+.item-left {
+    bottom: 50px;
+    left: 0;
+    width: 200px;
+    height: 250px;
+    z-index: 2;
+}
+
+/* 3. Правая картинка */
+.item-right {
+    bottom: 0;
+    right: 0;
+    width: 150px;
+    height: 200px;
+    z-index: 3;
+}
+
+.recommendations__link {
+    display: inline-block;
+}
+
+.knopka {
+    background: #ff5b7f;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.knopka:hover {
+    background: #e04e6f;
+}
+.burger-menu {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+    z-index: 105;
+}
+
+.burger-menu span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 3px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+
+/* Мобильная версия (экраны меньше 900px) */
+@media (max-width: 900px) {
+    
+    /* 1. Включаем бургер */
+    .burger-menu {
+        display: flex;
+    }
+
+    /* Прячем навигацию и делаем её выпадающей */
+    .nav__center {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #f5a3a3;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 20px;
+        transform: translateY(-150%);
+        transition: transform 0.3s ease;
+        z-index: 99;
+    }
+
+    /* Кнопка выхода по центру в бургере */
+    .nav__center .btn-logout {
+        margin-left: 0;
+        margin-right: 0;
+        margin-top: 10px;
+        align-self: center;
+    }
+
+    /* Открытое меню */
+    .nav__center.menu_open {
+        transform: translateY(0);
+    }
+
+    /* Анимация бургера в крестик */
+    .burger-menu.burger_active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .burger-menu.burger_active span:nth-child(2) {
+        opacity: 0;
+    }
+    .burger-menu.burger_active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* 2. Переставляем блоки: Профиль первым */
+    .profile-grid {
+        display: flex;
+        flex-direction: column;
+        margin-top: 20px;
+    }
+
+    .profile {
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    .profile-col-left {
+        order: 2;
+    }
+
+    .profile-col-right {
+        order: 3;
+    }
+
+    /* Делаем шапку relative, чтобы бургер был поверх */
+    header {
+        position: relative;
+        z-index: 100;
+    }
+}
+
+/* Блокировка скролла (вне медиа-запроса) */
+body.no-scroll {
+    overflow: hidden;
+}
